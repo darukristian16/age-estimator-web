@@ -39,7 +39,7 @@ export const useAgeEstimator = () => {
   // const dummyUrl = "https://example.com/dummy-image";
 
   const uploadToImgur = async (imageBase64: string) => {
-    const clientId = 'REDACTED';
+    const clientId = process.env.NEXT_PUBLIC_IMGUR_CLIENT_ID;
     const base64Image = imageBase64.split(',')[1];
 
     try {
@@ -86,22 +86,6 @@ export const useAgeEstimator = () => {
             className="absolute top-0 left-0 w-full h-full object-cover transform scale-x-[-1]"
             onUserMediaError={(err) => console.error('Webcam error:', err)}
           />
-          <div className="absolute top-4 left-4 opacity-80">
-            <Image
-              src="/assets/logo-reverse.png"
-              alt="Watermark"
-              width={160}
-              height={80}
-            />
-          </div>
-          <div className="absolute top-4 right-4 opacity-80">
-            <Image
-              src="/assets/fordigi-reverse.png"
-              alt="Watermark"
-              width={120}
-              height={60}
-            />
-          </div>
       </div>
     </div> 
   )
@@ -137,25 +121,11 @@ export const useAgeEstimator = () => {
         ctx.drawImage(canvas, -targetWidth, 0, targetWidth, targetHeight);
         ctx.scale(-1, 1); // Reset the scale
 
-        // Draw watermarks
-        const logoWatermark = new window.Image();
-        const fordigiWatermark = new window.Image();
-        
-        logoWatermark.onload = () => {
-          ctx.drawImage(logoWatermark, 20, 20, 225, 75);
-          
-          fordigiWatermark.onload = () => {
-            ctx.drawImage(fordigiWatermark, canvas.width - 180, 20, 150, 75);
-            
-            const imageSrc = canvas.toDataURL('image/jpeg');
-            setImage(imageSrc);
-            setIsCaptured(true);
-            setIsAgeEstimated(false);
-            generateQRCode();
-          };
-          fordigiWatermark.src = '/assets/fordigi-reverse.png';
-        };
-        logoWatermark.src = '/assets/logo-reverse.png';
+        const imageSrc = canvas.toDataURL('image/jpeg');
+        setImage(imageSrc);
+        setIsCaptured(true);
+        setIsAgeEstimated(false);
+        generateQRCode();
       }
     }
   }, [webcamRef, generateQRCode]);
@@ -188,11 +158,11 @@ export const useAgeEstimator = () => {
       formData.append("file", blob, "image.jpg");
 
       const response = await axios.post(
-        "https://telkom-ai-dag.api.apilogy.id/Age_Estimator_CPU/0.0.1/v1",
+        process.env.NEXT_PUBLIC_AGE_ESTIMATOR_URL!,
         formData,
         {
           headers: {
-            "x-api-key": "REDACTED",
+            "x-api-key": process.env.NEXT_PUBLIC_AGE_ESTIMATOR_API_KEY!,
             accept: "application/json",
           },
         }

@@ -8,10 +8,7 @@ import Loading from "./loading";
 
 export const metadata: Metadata = {
   title: "Age Estimator",
-  description: "Age Estimator by Telkom Indonesia",
-  icons: {
-    icon: '/image/logo-small.png',
-  }
+  description: "Age Estimator by Telkom Indonesia"
 };
 
 export default function RootLayout({children,}: { children: React.ReactNode }) {

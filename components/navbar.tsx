@@ -1,7 +1,6 @@
 'use client'
 import React from "react";
 import {Navbar as NextUINavbar, NavbarBrand, NavbarContent, NavbarItem, Link} from "@nextui-org/react";
-import {Image} from "@nextui-org/react"
 import { Home } from "lucide-react";
 
 export const Navbar = () => {
@@ -9,11 +8,7 @@ export const Navbar = () => {
     <NextUINavbar className="light" maxWidth="xl">
       <NavbarContent justify="start">
         <NavbarBrand>
-          <Image 
-            className="h-10 flex justify-start items-center gap-1"
-            src="/image/logo.png"
-            alt="Logo Telkom Indonesia"
-          />
+          <span className="font-bold">Age Estimator</span>
         </NavbarBrand>
       </NavbarContent>
 
